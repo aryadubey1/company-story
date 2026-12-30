@@ -32,11 +32,11 @@ function scale(values) {
 function column(y, rev, pro, onclick) {
   const a = y.accounts;
   if (!a) return el('button', { type: 'button', class: 'col gap', onclick, 'aria-label': `${y.fy}: no accounts in this data` },
-    el('span', { class: 'none' }, el('span', {}, 'No accounts')), el('span', { class: 'fy' }, short(y.fy)));
+    el('span', { class: 'box' }, el('span', { class: 'none' }, el('span', {}, 'No accounts')), el('span', { class: 'fy' }, short(y.fy))));
   const loss = a.profit < 0;
   return el('button', { type: 'button', class: `col${a.flags.length ? ' flagged' : ''}`, onclick, 'aria-label': `${y.fy}: revenue ${money(a.revenue)}, ${loss ? 'loss' : 'profit'} ${money(a.profit)}${a.flags.length ? ', see note' : ''}` },
-    el('span', { class: 'plot rev' }, el('span', { class: 'bar', style: `bottom:${rev.zero}%;height:${rev.height(a.revenue)}%` }, el('i', {}, rev.label(a.revenue)))),
-    el('span', { class: 'plot pro', style: `--zero:${pro.zero}%` }, el('span', { class: `bar ${loss ? 'loss' : 'gain'}`, style: `${loss ? `top:${100 - pro.zero}%` : `bottom:${pro.zero}%`};height:${pro.height(a.profit)}%` }, el('i', {}, pro.label(a.profit)))),
-    el('span', { class: 'fy' }, short(y.fy)));
+    el('span', { class: 'box' }, el('span', { class: 'plot rev' }, el('span', { class: 'bar', style: `bottom:${rev.zero}%;height:${rev.height(a.revenue)}%` }, el('i', {}, rev.label(a.revenue))))),
+    el('span', { class: 'box low' }, el('span', { class: 'plot pro', style: `--zero:${pro.zero}%` }, el('span', { class: `bar ${loss ? 'loss' : 'gain'}`, style: `${loss ? `top:${100 - pro.zero}%` : `bottom:${pro.zero}%`};height:${pro.height(a.profit)}%` }, el('i', {}, pro.label(a.profit)))),
+      el('span', { class: 'fy' }, short(y.fy))));
 }
 const short = (fy) => `${fy.slice(2, 4)}-${fy.slice(5)}`;

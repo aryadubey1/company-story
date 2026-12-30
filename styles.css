@@ -1,7 +1,7 @@
 :root {
   --ink: #1b2138; --soft: #5b6178; --line: #dedce7; --wash: #f6f4f9;
   --brand: #8c3f9f; --brand-pale: #ddc3e4; --gain: #18796a; --loss: #c0432b; --note: #8a5200;
-  --rev-h: 230px; --pro-h: 150px; --cap: 46px;
+  --rev-h: 230px; --pro-h: 150px; --cap: 48px;
   color-scheme: light;
 }
 *, ::before, ::after { box-sizing: border-box; }
@@ -53,11 +53,16 @@ h2 { font-size: clamp(1.5rem, 1.3rem + 1vw, 2rem); line-height: 1.2; letter-spac
 .cap-pro { top: calc(var(--cap) + var(--rev-h) + 12px); }
 .scroller { overflow-x: auto; padding: 3px; margin: -3px; }
 .columns { display: grid; grid-template-columns: repeat(var(--n), minmax(var(--col, 46px), 1fr)); }
-.col { display: block; border: 0; background: none; padding: var(--cap) 0 0; min-width: 0; border-radius: 8px; }
+.col { display: block; border: 0; background: none; padding: 0; min-width: 0; }
+/* One box per chart, so the highlight never runs through a chart's label. */
+.box { display: block; margin-top: calc(var(--cap) - 24px); padding-top: 24px; border-radius: 8px; }
+.low { margin-top: calc(var(--cap) - 10px); }
+.col:focus-visible { outline: none; }
+.col:focus-visible .box { outline: 3px solid var(--brand); outline-offset: -1px; }
 .plot { display: block; position: relative; margin-inline: 14%; }
 .rev { height: var(--rev-h); border-bottom: 1px solid var(--soft); margin-inline: 0; }
 .rev .bar, .pro .bar { left: 14%; right: 14%; }
-.pro { height: calc(var(--pro-h) - 44px); margin: calc(var(--cap) + 22px) 0 26px; }
+.pro { height: calc(var(--pro-h) - 44px); margin: 0 0 26px; }
 .pro::before { content: ""; position: absolute; inset: auto 0 var(--zero); border-bottom: 1px solid var(--soft); }
 /* The colour sits on ::before so the bar can grow without squashing its label. */
 .bar { --fill: var(--brand-pale); position: absolute; min-height: 2px; }
@@ -69,19 +74,19 @@ h2 { font-size: clamp(1.5rem, 1.3rem + 1vw, 2rem); line-height: 1.2; letter-spac
 .flagged .fy::after { content: ""; display: block; width: 6px; height: 6px; border-radius: 50%; background: var(--note); position: absolute; left: calc(50% - 3px); bottom: 2px; }
 /* Hover sits between resting and picked: tinted column, stronger bars, darker year. */
 @media (hover: hover) {
-  .col:not([aria-pressed=true]):hover { background: #eadcf0; box-shadow: inset 0 0 0 2px #b27cc1; }
+  .col:not([aria-pressed=true]):hover .box { background: #eadcf0; box-shadow: inset 0 0 0 2px #b27cc1; }
   .col:not([aria-pressed=true]):hover .bar { --fill: #b27cc1; }
   .col:not([aria-pressed=true]):hover .gain { --fill: #56a898; }
   .col:not([aria-pressed=true]):hover .loss { --fill: #df8571; }
   .col:not([aria-pressed=true]):hover .fy { color: var(--ink); font-weight: 700; }
   .col:hover .none span { background: transparent; color: var(--ink); }
 }
-.col[aria-pressed=true] { background: #fff; }
+.col[aria-pressed=true] .box { background: #fff; }
 .col[aria-pressed=true] .fy { color: var(--ink); font-weight: 700; }
 .col[aria-pressed=true] .rev .bar { --fill: var(--brand); }
 .col[aria-pressed=true] .gain { --fill: var(--gain); }
 .col[aria-pressed=true] .loss { --fill: var(--loss); }
-.none { display: grid; place-items: center; height: calc(var(--rev-h) + var(--pro-h) + var(--cap) + 4px); margin-inline: 14%; background: repeating-linear-gradient(135deg, #d3d0df 0 1px, transparent 1px 8px); }
+.none { display: grid; place-items: center; height: calc(var(--rev-h) + var(--pro-h) + var(--cap) - 4px); margin-inline: 14%; background: repeating-linear-gradient(135deg, #d3d0df 0 1px, transparent 1px 8px); }
 .none span { writing-mode: vertical-rl; transform: rotate(180deg); background: var(--wash); padding: 8px 2px; font-size: .875rem; color: var(--soft); }
 @media (prefers-reduced-motion: no-preference) {
   .bar::before { animation: rise .6s cubic-bezier(.2, .7, .2, 1) backwards; transform-origin: bottom; }
@@ -162,7 +167,7 @@ dialog h3 { margin: 22px 0 10px; font-size: 1rem; }
 /* Laptop: the words on the left, the chart next to them. */
 @media (min-width: 1000px) {
   .top, main { width: min(100% - 64px, 1160px); }
-  .split { --rev-h: 170px; --pro-h: 116px; --cap: 40px; display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); grid-template-rows: auto 1fr; gap: 0 56px; padding: 20px 0 36px; }
+  .split { --rev-h: 162px; --pro-h: 116px; --cap: 48px; display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); grid-template-rows: auto 1fr; gap: 0 56px; padding: 20px 0 36px; }
   .split h1 { font-size: 2.625rem; }
   .split .summary { font-size: 1.125rem; }
   .split .figures-panel { grid-area: 1 / 2 / span 2; margin-top: 0; }
