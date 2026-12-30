@@ -18,11 +18,11 @@ My AI chats for building this project. A script converted the saved Claude Code 
 
 | Chat | Why |
 |---|---|
-| 27 Dec 2026, `deeac13d` | Application form, before the project started: Claude helped with the form. Not part of the build |
-| 27 Dec 2026, `0aaad4f7` | Application form, before the project started: Claude helped with the form. Not part of the build |
+| 27 Dec 2026, `deeac13d` | From before the project started. Not part of the build |
+| 27 Dec 2026, `0aaad4f7` | From before the project started. Not part of the build |
 | 29 Dec 2026, `a9ec8aa8` | A check of my other applications. Mentions the project in passing |
 | 29 Dec 2026, `ab413020` | Unrelated work. Mentions the project only because it shares a work log |
-| 30 Dec 2026, `33780673` | Preparing and publishing this folder. Not part of the build, and it covers the application form and private notes |
+| 30 Dec 2026, `33780673` | Preparing and publishing this folder. Not part of the build, and it covers private notes |
 
 ## Not in the files
 
@@ -126,7 +126,7 @@ The brief asks for unedited chats. These are complete except for private parts, 
 | 71 | 1 or part of 1 | Personal info unrelated to this project |
 | 346 | 1 or part of 1 | Other job applications, unrelated to this project |
 | 379 | 1 or part of 1 | Private email address |
-| 424 | 1 or part of 1 | Printed from an application-form chat that was left out (see above) |
+| 424 | 1 or part of 1 | Printed from a chat that was left out (see above) |
 | 601 | 1 or part of 1 | Other job applications, unrelated to this project |
 | 606 | 1 or part of 1 | Contact details of other people |
 | 606 | 1 or part of 1 | Other job applications, unrelated to this project |
@@ -171,7 +171,7 @@ The brief asks for unedited chats. These are complete except for private parts, 
 | 1616 | 1 or part of 1 | Personal info unrelated to this project |
 | 1891 | 1 or part of 1 | Other job applications, unrelated to this project |
 | 1924 | 1 or part of 1 | Private email address |
-| 1969 | 1 or part of 1 | Printed from an application-form chat that was left out (see above) |
+| 1969 | 1 or part of 1 | Printed from a chat that was left out (see above) |
 | 2227 | 1 or part of 1 | Other job applications, unrelated to this project |
 | 2232 | 1 or part of 1 | Contact details of other people |
 | 2232 | 1 or part of 1 | Other job applications, unrelated to this project |
@@ -202,7 +202,7 @@ The brief asks for unedited chats. These are complete except for private parts, 
 | 2958 | 21 | Other job applications, unrelated to this project |
 | 3095 | 37 | Other job applications, unrelated to this project |
 | 3101 | 55 | Other job applications, unrelated to this project |
-| 3138 | 44 | Other job applications, unrelated to this project |
+| 3138 | 44 | Printed from three chats that were left out (see above) |
 | 3225 | 1 or part of 1 | Other job applications, unrelated to this project |
 | 3236 | 1 or part of 1 | Other job applications, unrelated to this project |
 | 3238 | 3 | Other job applications, unrelated to this project |
