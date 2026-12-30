@@ -29,19 +29,19 @@ function summary(accounts, issues) {
 }
 
 function facts(filings, accounts) {
-  const directors = new Set(), out = [];
+  const directors = new Map(), out = []; // name -> filing that made them a director
   const start = filings.find((f) => f.form === 'Incorporation');
   for (const f of filings) {
-    if (f.form === 'Incorporation') (Array.isArray(f.raw.directors) ? f.raw.directors : []).forEach((d) => directors.add(String(d)));
-    if (f.form === 'Director joined' && f.raw.name) directors.add(String(f.raw.name));
+    if (f.form === 'Incorporation') (Array.isArray(f.raw.directors) ? f.raw.directors : []).forEach((d) => directors.set(String(d), f.id));
+    if (f.form === 'Director joined' && f.raw.name) directors.set(String(f.raw.name), f.id);
     if (f.form === 'Director left') directors.delete(String(f.raw.name));
   }
-  if (start?.date) out.push({ label: 'Started', value: start.date.slice(0, 4), id: start.id });
+  if (start?.date) out.push({ label: 'Started', value: start.date.slice(0, 4), ids: [start.id] });
   const last = accounts.at(-1);
-  if (last && last.revenue > 0) out.push({ label: `Profit per ₹100 of revenue, ${last.fy}`, value: `${last.profit < 0 ? '−' : ''}₹${Math.abs(last.profit / last.revenue * 100).toFixed(1)}`, id: last.id });
-  if (directors.size) out.push({ label: 'Directors now', value: directors.size > 4 ? String(directors.size) : list([...directors]) });
+  if (last && last.revenue > 0) out.push({ label: `Profit per ₹100 of revenue, ${last.fy}`, value: `${last.profit < 0 ? '−' : ''}₹${Math.abs(last.profit / last.revenue * 100).toFixed(1)}`, ids: [last.id] });
+  if (directors.size) out.push({ label: 'Directors now', value: directors.size > 4 ? String(directors.size) : list([...directors.keys()]), ids: [...new Set(directors.values())] });
   const holders = filings.filter((f) => f.form === 'Annual return' && f.fy && Number.isFinite(f.raw.shareholders)).sort((a, b) => fyStart(a.fy) - fyStart(b.fy)).at(-1);
-  if (holders) out.push({ label: `Shareholders, ${holders.fy}`, value: String(holders.raw.shareholders), id: holders.id });
+  if (holders) out.push({ label: `Shareholders, ${holders.fy}`, value: String(holders.raw.shareholders), ids: [holders.id] });
   return out;
 }
 

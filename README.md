@@ -45,6 +45,7 @@ app.js      draws the page (chart.js draws the chart, dom.js builds elements)
 | Loan repaid before it was registered | S1190, S1102 | Marked the date as unclear |
 | Same filing listed twice | S1081 | Counted once |
 | Date written as 29/10/2019 | S1081 | Read day first |
+| 2019-20 accounts filed in January 2021, usually October | S1129 | Shown as filed, not called late |
 | Filings out of date order | S1130, S1190 | Sorted by date |
 | Rupees, lakhs and crores mixed | all accounts | Converted to one unit |
 

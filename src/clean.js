@@ -40,6 +40,7 @@ export function clean(data) {
   fixUnits(accounts, log);
   findGaps(accounts, filings, log);
   checkLoans(filings, log);
+  checkTiming(filings, log);
 
   const name = typeof data.company === 'string' && data.company.trim() ? data.company.trim() : 'Unnamed company';
   const rank = { changed: 0, open: 1, tidied: 2 };
@@ -161,12 +162,27 @@ function checkLoans(filings, log) {
   }
 }
 
+// Accounts first filed 45 days or more later than this company usually takes.
+// Needs four years to know what is usual. Later versions don't count.
+function checkTiming(filings, log) {
+  const first = new Map();
+  for (const f of filings) if (f.form === 'Accounts' && f.fy && f.date && !first.has(f.fy)) first.set(f.fy, f);
+  if (first.size < 4) return;
+  const wait = (f) => (Date.parse(f.date) - Date.UTC(fyStart(f.fy) + 1, 2, 31)) / 864e5;
+  const all = [...first.values()], waits = all.map(wait).sort((a, b) => a - b), usual = waits[Math.floor(waits.length / 2)];
+  const slow = all.filter((f) => wait(f) - usual >= 45), typical = all.find((f) => wait(f) === usual);
+  if (!slow.length) return;
+  log('timing', 'open', `${shortList(slow.map((f) => f.fy))} accounts were filed later than usual`,
+    `${slow[0].id} is dated ${showDate(slow[0].date)}. This company usually files around ${new Date(typical.date).toLocaleString('en-IN', { month: 'long', timeZone: 'UTC' })}.`,
+    `Shown as filed. This data doesn’t say why, or whether a deadline was missed.${slow.length === 1 ? idHint(slow[0], filings, 'date') : ''}`, slow.map((f) => f.id), slow.map((f) => f.fy));
+}
+
 // Filing numbers mostly rise with time, so the neighbours hint at a real date.
-function idHint(target, filings) {
+function idHint(target, filings, part = 'year') {
   const num = (f) => Number(f.id.match(/^\D*(\d+)$/)?.[1] ?? NaN);
   const others = filings.filter((f) => f !== target && f.date && !Number.isNaN(num(f)));
   const before = others.filter((f) => num(f) < num(target)).sort((a, b) => num(a) - num(b)).at(-1);
   const after = others.filter((f) => num(f) > num(target)).sort((a, b) => num(a) - num(b))[0];
-  if (!before || !after || before.date > after.date) return '';
-  return ` Its number falls between filings from ${showMonth(before.date)} and ${showMonth(after.date)}, so the year may be a typing mistake.`;
+  if (!before || !after || before.date > after.date || (target.date >= before.date && target.date <= after.date)) return '';
+  return ` Its number falls between filings from ${showMonth(before.date)} and ${showMonth(after.date)}, so the ${part} may be a typing mistake.`;
 }

@@ -49,7 +49,12 @@ test('missing annual returns and wrong order are reported', () => {
   assert.equal(issue('missing-returns').years.length, 6);
   assert.deepEqual(issue('order').ids, ['S1130', 'S1190']);
 });
-test('exactly nine problems, no false alarms', () => assert.equal(result.issues.length, 9));
+test('accounts filed later than usual are noted, not called late', () => {
+  assert.deepEqual(issue('timing').ids, ['S1129']);
+  assert.match(issue('timing').found, /12 Jan 2021.*around October/);
+  assert.doesNotMatch(issue('timing').title, /\blate\b/);
+});
+test('exactly ten problems, no false alarms', () => assert.equal(result.issues.length, 10));
 
 test('story: director change sits in the year without accounts', () => {
   const y = story.years.find((x) => x.fy === '2020-21');
@@ -57,6 +62,10 @@ test('story: director change sits in the year without accounts', () => {
 });
 test('story: names the current directors', () => {
   assert.equal(story.facts.find((f) => f.label === 'Directors now').value, 'Meera Joshi and Farah Khan');
+});
+
+test('story: every top fact names the filing it came from', () => {
+  assert.deepEqual(story.facts.map((f) => f.ids), [['S1001'], ['S1266'], ['S1001', 'S1131'], ['S1205']]);
 });
 
 test('formatting', () => {

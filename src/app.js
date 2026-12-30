@@ -46,7 +46,7 @@ function page(s) {
         el('p', { class: 'summary' }, s.summary.join(' ')),
         s.issues.length > 0 && el('p', { class: 'trust' }, el('a', { href: '#problems' }, `We found ${plural(s.issues.length, 'problem')} in the data. See what we did`))),
       s.chart.length > 0 && figures(s),
-      s.facts.length > 0 && el('dl', { class: 'facts' }, s.facts.map((f) => el('div', {}, el('dt', {}, f.label), el('dd', {}, f.value))))),
+      s.facts.length > 0 && el('dl', { class: 'facts' }, s.facts.map((f) => el('div', {}, el('dt', {}, f.label), el('dd', {}, f.value), el('dd', { class: 'from-filing' }, f.ids.slice(0, 4).map((id) => source(id))))))),
     timeline(s),
     problems(s),
     register(s),
