@@ -39,13 +39,14 @@ async function loadOriginal() {
 
 function page(s) {
   return [
-    el('section', { class: 'intro' },
-      el('p', { class: 'company' }, s.company),
-      el('h1', {}, s.headline),
-      el('p', { class: 'summary' }, s.summary.join(' ')),
-      s.issues.length > 0 && el('p', { class: 'trust' }, el('a', { href: '#problems' }, `We found ${plural(s.issues.length, 'problem')} in the data. See how we handled ${s.issues.length === 1 ? 'it' : 'them'}`)),
+    el('section', { class: s.chart.length > 0 ? 'intro split' : 'intro' },
+      el('div', { class: 'lead' },
+        el('p', { class: 'company' }, s.company),
+        el('h1', {}, s.headline),
+        el('p', { class: 'summary' }, s.summary.join(' ')),
+        s.issues.length > 0 && el('p', { class: 'trust' }, el('a', { href: '#problems' }, `We found ${plural(s.issues.length, 'problem')} in the data. See what we did`))),
+      s.chart.length > 0 && figures(s),
       s.facts.length > 0 && el('dl', { class: 'facts' }, s.facts.map((f) => el('div', {}, el('dt', {}, f.label), el('dd', {}, f.value))))),
-    s.chart.length > 0 && figures(s),
     timeline(s),
     problems(s),
     register(s),
@@ -68,21 +69,21 @@ function figures(s) {
     ] : [el('p', {}, 'This data has no accounts for this year, so we left it blank. ', el('a', { href: '#problems' }, 'What we did'))]));
   };
   const flagged = s.chart.some((y) => y.accounts?.flags.length);
-  return el('section', {}, el('h2', {}, 'Revenue and profit'),
-    el('p', { class: 'hint' }, 'Pick a year to see its figures.', flagged && ' A dot marks a figure we had to choose or correct.', ' Profit has its own scale, so the small years stay visible.'),
+  return el('div', { class: 'figures-panel' }, el('h2', {}, 'Revenue and profit'),
+    el('p', { class: 'hint' }, 'Pick a year to see its figures.', flagged && ' A dot marks one we changed.', ' Profit has its own scale.'),
     chart(s.chart, draw), readout);
 }
 
 function timeline(s) {
   return el('section', {}, el('h2', {}, 'Year by year'),
     el('p', { class: 'hint' }, 'Financial years, April to March. Dates are when each form was filed.'),
-    s.years.length ? el('ol', { class: 'years' }, s.years.map((y) => el('li', { class: y.gap && 'gap' },
+    s.years.length ? el('ol', { class: 'years' }, s.years.map((y) => el('li', { class: y.gap ? 'gap' : y.accounts ? (y.accounts.profit < 0 ? 'down' : 'up') : 'gap' },
       el('p', { class: 'when' }, y.fy),
-      el('div', {}, el('h3', {}, y.title),
+      el('div', { class: 'result' }, el('h3', {}, y.title),
         y.accounts && el('p', { class: 'figures' }, el('span', {}, `${money(y.accounts.revenue)} revenue`), el('span', { class: y.accounts.profit < 0 ? 'neg' : 'pos' }, `${money(y.accounts.profit)} ${y.accounts.profit < 0 ? 'loss' : 'profit'}`), source(y.accounts.id)),
         y.change && el('p', { class: 'change' }, y.change),
-        y.accounts?.flags.map((f) => el('p', { class: 'flag' }, NOTES[f])),
-        folded(y.events.map(event), 'ul', 'events', 'event')))))
+        y.accounts?.flags.map((f) => el('p', { class: 'flag' }, NOTES[f]))),
+      y.events.length > 0 && el('div', { class: 'happened' }, folded(y.events.map(event), 'ul', 'events', 'event')))))
       : el('p', {}, 'None of these filings has a date we can place on a timeline.'));
 }
 const event = (e) => el('li', { class: e.doubt && 'doubt' }, el('span', {}, e.text), ' ',
@@ -99,10 +100,16 @@ function problems(s) {
     GROUPS.map(([kind, title]) => {
       const items = s.issues.filter((i) => i.kind === kind);
       return items.length > 0 && el('div', { class: `group ${kind}` }, el('h3', {}, title), el('ul', {}, items.map((i) => el('li', {},
-        el('h4', {}, i.title), el('p', {}, i.found), el('p', { class: 'did' }, i.did),
+        el('h4', {}, i.title), swaps(i.swaps), el('p', {}, i.found), el('p', { class: 'did' }, i.did),
         i.ids.length > 0 && el('p', { class: 'ids' }, i.ids.slice(0, 8).map((id) => [source(id), ' ']), i.ids.length > 8 && `and ${i.ids.length - 8} more`)))));
     }));
 }
+
+// What was filed next to what we show, for figures we changed.
+const swaps = (rows) => rows.length > 0 && el('dl', { class: 'swaps' }, rows.map((r) => el('div', {},
+  el('dt', {}, r.label),
+  el('dd', { class: 'from' }, el('small', {}, 'Filed'), r.from),
+  el('dd', { class: 'to' }, el('small', {}, 'We show'), r.to))));
 
 function register(s) {
   const rows = s.filings.map((f) => el('li', { 'data-id': f.id, tabindex: '-1' },

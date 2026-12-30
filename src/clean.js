@@ -25,9 +25,10 @@ export function parseInput(text) {
 
 // kind: 'changed' (a figure you see differs from one filed),
 //       'open'    (we could not settle it), 'tidied' (no effect on the story)
+// swaps: what was filed and what we show instead, as { label, from, to }
 export function clean(data) {
   const issues = [];
-  const log = (code, kind, title, found, did, ids = [], years = []) => issues.push({ code, kind, title, found, did, ids: [...new Set(ids)], years });
+  const log = (code, kind, title, found, did, ids = [], years = [], swaps = []) => issues.push({ code, kind, title, found, did, ids: [...new Set(ids)], years, swaps });
 
   let filings = readRecords(data.filings, log);
   if (!filings.length) throw new InputError('No filings we can use', 'The list has entries, but none has a form type we can read.');
@@ -102,7 +103,8 @@ function chooseAccounts(filings, log) {
       pick.flags.push('revised');
       log('revised', 'changed', `${fy} accounts were filed ${versions.length === 2 ? 'twice' : `${versions.length} times`}`,
         `First ${money(old.revenue)} revenue and ${result(old.profit)} (${old.id}), then ${money(pick.revenue)} and ${result(pick.profit)} (${pick.id}${pick.revised ? ', marked “Revised”' : ''}).`,
-        `Used the ${pick.revised ? 'revised' : 'latest'} figures.`, versions.map((v) => v.id), [fy]);
+        `Used the ${pick.revised ? 'revised' : 'latest'} figures.`, versions.map((v) => v.id), [fy],
+        [{ label: 'Revenue', from: money(old.revenue), to: money(pick.revenue) }, { label: 'Result', from: result(old.profit), to: result(pick.profit) }]);
     }
     chosen.push(pick);
   }
@@ -129,7 +131,8 @@ function fixUnits(accounts, log) {
     a.flags.push('unit');
     log('unit-label', 'changed', `${a.fy} is probably in ${unit}, not ${a.unit}`,
       `${a.id} says ${a.filedRevenue} ${a.unit}. The years around it are ${money(before)} and ${money(after)}.`,
-      `Shown as ${money(a.revenue)}. This is our reading, so check the original document.`, [a.id], [a.fy]);
+      `Shown as ${money(a.revenue)}. This is our reading, so check the original document.`, [a.id], [a.fy],
+      [{ label: 'Revenue', from: `${a.filedRevenue} ${a.unit}`, to: money(a.revenue) }, { label: a.profit < 0 ? 'Loss' : 'Profit', from: `${Math.abs(a.filedProfit)} ${a.unit}`, to: money(a.profit) }]);
   });
 }
 
