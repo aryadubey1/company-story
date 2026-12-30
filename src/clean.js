@@ -102,6 +102,8 @@ function chooseAccounts(filings, log) {
     if (versions.length > 1) {
       const old = versions.find((v) => v !== pick);
       pick.flags.push('revised');
+      pick.timesFiled = versions.length;
+      pick.figuresChanged = versions.some((v) => v.revenue !== pick.revenue || v.profit !== pick.profit);
       log('revised', 'changed', `${fy} accounts were filed ${versions.length === 2 ? 'twice' : `${versions.length} times`}`,
         `First ${money(old.revenue)} revenue and ${result(old.profit)} (${old.id}), then ${money(pick.revenue)} and ${result(pick.profit)} (${pick.id}${pick.revised ? ', marked “Revised”' : ''}).`,
         `Used the ${pick.revised ? 'revised' : 'latest'} figures.`, versions.map((v) => v.id), [fy],

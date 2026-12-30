@@ -54,9 +54,9 @@ function page(s) {
 }
 
 const NOTES = {
-  revised: 'The company filed these accounts more than once. This is the later version.',
-  unit: 'The filing gives a different unit. This is our corrected reading.',
-  outlier: 'This looks out of line with nearby years. Shown as filed.',
+  revised: (a) => `Filed ${a.timesFiled === 2 ? 'twice' : `${a.timesFiled} times`}${a.figuresChanged ? ' with different figures' : ''}. We use the later${a.revised ? ', revised' : ''} version.`,
+  unit: (a) => `The filing says ${a.filedRevenue} ${a.unit}, which doesn’t fit the years around it. We read it as ${money(a.revenue)}.`,
+  outlier: () => 'This looks out of line with nearby years. Shown as filed.',
 };
 function figures(s) {
   const readout = el('div', { class: 'readout', 'aria-live': 'polite' });
@@ -65,7 +65,7 @@ function figures(s) {
     readout.replaceChildren(el('h3', {}, y.fy), ...(a ? [
       el('p', { class: 'figures' }, el('span', {}, el('b', {}, money(a.revenue)), ' revenue'), el('span', { class: a.profit < 0 ? 'neg' : 'pos' }, el('b', {}, money(a.profit)), a.profit < 0 ? ' loss' : ' profit')),
       el('p', {}, y.change ? `${y.change}. ` : '', 'From ', source(a.id, 'filing'), '.'),
-      ...a.flags.map((f) => el('p', { class: 'flag' }, NOTES[f], ' ', el('a', { href: '#problems' }, 'What we did'))),
+      ...a.flags.map((f) => el('p', { class: 'flag' }, NOTES[f](a), ' ', el('a', { href: '#problems' }, 'What we did'))),
     ] : [el('p', {}, 'This data has no accounts for this year, so we left it blank. ', el('a', { href: '#problems' }, 'What we did'))]));
   };
   const flagged = s.chart.some((y) => y.accounts?.flags.length);
@@ -82,7 +82,7 @@ function timeline(s) {
       el('div', { class: 'result' }, el('h3', {}, y.title),
         y.accounts && el('p', { class: 'figures' }, el('span', {}, `${money(y.accounts.revenue)} revenue`), el('span', { class: y.accounts.profit < 0 ? 'neg' : 'pos' }, `${money(y.accounts.profit)} ${y.accounts.profit < 0 ? 'loss' : 'profit'}`), source(y.accounts.id)),
         y.change && el('p', { class: 'change' }, y.change),
-        y.accounts?.flags.map((f) => el('p', { class: 'flag' }, NOTES[f]))),
+        y.accounts?.flags.map((f) => el('p', { class: 'flag' }, NOTES[f](y.accounts)))),
       y.events.length > 0 && el('div', { class: 'happened' }, folded(y.events.map(event), 'ul', 'events', 'event')))))
       : el('p', {}, 'None of these filings has a date we can place on a timeline.'));
 }
