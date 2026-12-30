@@ -11,6 +11,7 @@ My AI chats for building this project. A script converted the saved Claude Code 
 | [2026-12-30-094c1c07-6016-470a-b80f-a30220ad92a4.md](2026-12-30-094c1c07-6016-470a-b80f-a30220ad92a4.md) | Going live and exporting these chats | 199 |
 | [filesure-ai-chat-central-claude.md](filesure-ai-chat-central-claude.md) | Telegram chat with my always-on assistant (FileSure part only, as its header says) | 4 |
 | [filesure-ai-chat-central-claude-part-2.md](filesure-ai-chat-central-claude-part-2.md) | The same assistant, 29 to 30 Dec: design changes, fact check and fixes. Tool steps included | 90 |
+| [2026-12-30-33780673-link-fix.md](2026-12-30-33780673-link-fix.md) | A late fix: each "What we did" link now opens its own problem. Only that part of the chat | 0 |
 
 **Note:** On 29 Dec I wrote that I hadn't seen the first build. I had mixed it up with another project.
 
@@ -22,7 +23,7 @@ My AI chats for building this project. A script converted the saved Claude Code 
 | 27 Dec 2026, `0aaad4f7` | From before the project started. Not part of the build |
 | 29 Dec 2026, `a9ec8aa8` | A check of my other applications. Mentions the project in passing |
 | 29 Dec 2026, `ab413020` | Unrelated work. Mentions the project only because it shares a work log |
-| 30 Dec 2026, `33780673` | Preparing and publishing this folder, which covers private notes. It also has one late page fix: each "What we did" link now opens its own problem |
+| 30 Dec 2026, `33780673`, except the link fix above | Preparing and publishing this folder, and preparing for the video. Not part of the build, and it covers private notes |
 
 ## Not in the files
 
