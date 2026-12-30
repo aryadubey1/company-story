@@ -1,6 +1,6 @@
 # AI chats
 
-My AI chats for building this project. A script converted the saved Claude Code logs to Markdown, in order, with times in IST. The files are in reading order. Private parts are marked `[private]` and listed below. Nothing else was shortened or reworded.
+My AI chats for building this project. A script converted the saved Claude Code logs to Markdown, in order, with times in IST. The files are in reading order. Private parts are marked `[private]` and listed below. Nothing else was shortened or reworded, except where a file says a part was left out.
 
 | File | What it is | Private parts removed |
 |---|---|---|
@@ -12,6 +12,7 @@ My AI chats for building this project. A script converted the saved Claude Code 
 | [filesure-ai-chat-central-claude.md](filesure-ai-chat-central-claude.md) | Telegram chat with my always-on assistant (FileSure part only, as its header says) | 4 |
 | [filesure-ai-chat-central-claude-part-2.md](filesure-ai-chat-central-claude-part-2.md) | The same assistant, 29 to 30 Dec: design changes, fact check and fixes. Tool steps included | 90 |
 | [2026-12-30-33780673-link-fix.md](2026-12-30-33780673-link-fix.md) | A late fix: each "What we did" link now opens its own problem. Only that part of the chat | 0 |
+| [2026-12-30-33780673-outline-fix.md](2026-12-30-33780673-outline-fix.md) | A late fix: the chart outline no longer crosses the chart labels. Only that part of the chat | 0 |
 
 **Note:** On 29 Dec I wrote that I hadn't seen the first build. I had mixed it up with another project.
 
@@ -23,7 +24,7 @@ My AI chats for building this project. A script converted the saved Claude Code 
 | 27 Dec 2026, `0aaad4f7` | From before the project started. Not part of the build |
 | 29 Dec 2026, `a9ec8aa8` | A check of my other applications. Mentions the project in passing |
 | 29 Dec 2026, `ab413020` | Unrelated work. Mentions the project only because it shares a work log |
-| 30 Dec 2026, `33780673`, except the link fix above | Preparing and publishing this folder, and preparing for the video. Not part of the build, and it covers private notes |
+| 30 Dec 2026, `33780673`, except the two fixes above | Preparing and publishing this folder, and preparing for the video, with a question about how `story.js` works. None of it changed the page, and it covers private notes |
 
 ## Not in the files
 
