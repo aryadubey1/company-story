@@ -10,6 +10,7 @@ My AI chats for building this project. A script converted the saved Claude Code 
 | [2026-12-29-75b4b303-6271-49eb-92a9-87792c0129a4.md](2026-12-29-75b4b303-6271-49eb-92a9-87792c0129a4.md) | Writing the work log | 15 |
 | [2026-12-30-094c1c07-6016-470a-b80f-a30220ad92a4.md](2026-12-30-094c1c07-6016-470a-b80f-a30220ad92a4.md) | Going live and exporting these chats | 199 |
 | [filesure-ai-chat-central-claude.md](filesure-ai-chat-central-claude.md) | Telegram chat with my always-on assistant (FileSure part only, as its header says) | 4 |
+| [filesure-ai-chat-central-claude-part-2.md](filesure-ai-chat-central-claude-part-2.md) | The same assistant, 29 to 30 Dec: design changes, fact check and fixes. Tool steps included | 90 |
 
 **Note:** On 29 Dec I wrote that I hadn't seen the first build. I had mixed it up with another project.
 
@@ -347,3 +348,7 @@ The brief asks for unedited chats. These are complete except for private parts, 
 | 31 | 1 or part of 1 | Private email address |
 | 32 | 1 or part of 1 | Private link token |
 | 135 | 1 or part of 1 | Personal info unrelated to this project |
+
+### filesure-ai-chat-central-claude-part-2.md
+
+The line and reason for each one are in the list at the end of that file.
