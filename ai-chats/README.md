@@ -22,7 +22,7 @@ My AI chats for building this project. A script converted the saved Claude Code 
 | 27 Dec 2026, `0aaad4f7` | From before the project started. Not part of the build |
 | 29 Dec 2026, `a9ec8aa8` | A check of my other applications. Mentions the project in passing |
 | 29 Dec 2026, `ab413020` | Unrelated work. Mentions the project only because it shares a work log |
-| 30 Dec 2026, `33780673` | Preparing and publishing this folder. Not part of the build, and it covers private notes |
+| 30 Dec 2026, `33780673` | Preparing and publishing this folder, which covers private notes. It also has one late page fix: each "What we did" link now opens its own problem |
 
 ## Not in the files
 
