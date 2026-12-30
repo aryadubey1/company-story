@@ -64,7 +64,7 @@ function figures(s) {
     const a = y.accounts;
     readout.replaceChildren(el('h3', {}, y.fy), ...(a ? [
       el('p', { class: 'figures' }, el('span', {}, el('b', {}, money(a.revenue)), ' revenue'), el('span', { class: a.profit < 0 ? 'neg' : 'pos' }, el('b', {}, money(a.profit)), a.profit < 0 ? ' loss' : ' profit')),
-      el('p', {}, y.change ? `${y.change}. ` : '', 'From ', source(a.id), '.'),
+      el('p', {}, y.change ? `${y.change}. ` : '', 'From ', source(a.id, 'filing'), '.'),
       ...a.flags.map((f) => el('p', { class: 'flag' }, NOTES[f], ' ', el('a', { href: '#problems' }, 'What we did'))),
     ] : [el('p', {}, 'This data has no accounts for this year, so we left it blank. ', el('a', { href: '#problems' }, 'What we did'))]));
   };
@@ -125,13 +125,24 @@ function folded(items, tag, cls, noun) {
   return [first, el('details', { class: 'more' }, el('summary', {}, `Show ${plural(items.length - VISIBLE, `more ${noun}`)}`), el(tag, { class: cls }, items.slice(VISIBLE)))];
 }
 
-// A filing number that opens the list of filings at that row.
-const source = (id) => el('button', { type: 'button', class: 'source', 'aria-label': `See filing ${id}`, onclick: () => {
-  document.querySelector('#register').open = true;
-  const row = [...document.querySelectorAll('.register li')].find((r) => r.dataset.id === id);
-  row?.focus({ preventScroll: true });
-  row?.scrollIntoView({ block: 'center' });
-} }, id);
+// A filing number that opens the list of filings at that row, with a way back.
+const source = (id, label = 'Filing') => {
+  const link = el('button', { type: 'button', class: 'source', 'aria-label': `See filing ${id}`, onclick: () => {
+    document.querySelector('#register').open = true;
+    document.querySelector('.back')?.remove();
+    const row = [...document.querySelectorAll('.register li')].find((r) => r.dataset.id === id);
+    if (!row) return;
+    row.append(el('button', { type: 'button', class: 'quiet back', onclick: (e) => {
+      e.currentTarget.remove();
+      const target = link.isConnected ? link : main;
+      target.focus({ preventScroll: true });
+      target.scrollIntoView({ block: link.isConnected ? 'center' : 'start' });
+    } }, 'Back to where you were'));
+    row.focus({ preventScroll: true });
+    row.scrollIntoView({ block: 'center' });
+  } }, `${label} ${id}`);
+  return link;
+};
 
 document.querySelector('#open-input').addEventListener('click', () => dialog.showModal());
 document.querySelector('#file').addEventListener('change', async (e) => {

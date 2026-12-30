@@ -90,7 +90,11 @@ h2 { font-size: clamp(1.5rem, 1.3rem + 1vw, 2rem); line-height: 1.2; letter-spac
 .pos { color: var(--gain); } .neg { color: var(--loss); }
 .flag { color: var(--note); }
 .source { border: 0; background: none; padding: 4px 2px; margin: -4px 0; color: var(--soft); font-size: .9375rem; text-decoration: underline; text-decoration-color: #b9bccb; text-underline-offset: 3px; }
+.source { position: relative; white-space: nowrap; }
+.source::after { content: ""; position: absolute; inset: -7px -6px; } /* finger-sized without moving the text */
 .source:hover { color: var(--brand); }
+.ids { display: flex; flex-wrap: wrap; gap: 14px; margin-top: 8px; }
+.register .back { grid-column: 1 / -1; justify-self: start; margin-top: 8px; }
 
 /* Year by year */
 .years { margin-top: 32px; }
@@ -102,6 +106,7 @@ h2 { font-size: clamp(1.5rem, 1.3rem + 1vw, 2rem); line-height: 1.2; letter-spac
 .when { font-weight: 600; color: var(--soft); }
 h3 { font-size: 1.1875rem; line-height: 1.35; }
 .change { color: var(--soft); }
+.years .figures { column-gap: 16px; }
 .happened { grid-column: 2; }
 .events { display: grid; gap: 8px; }
 .events small { font-size: .9375rem; color: var(--soft); display: block; }
