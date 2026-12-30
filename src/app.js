@@ -58,6 +58,12 @@ const NOTES = {
   unit: (a) => `The filing says ${a.filedRevenue} ${a.unit}, which doesn’t fit the years around it. We read it as ${money(a.revenue)}.`,
   outlier: () => 'This looks out of line with nearby years. Shown as filed.',
 };
+// Links a year's note to its own problem, or to the whole list if there isn't one.
+const CODES = { revised: 'revised', unit: 'unit-label', outlier: 'outlier', gap: 'missing-accounts' };
+const whatWeDid = (s, flag, fy) => {
+  const i = s.issues.findIndex((x) => x.code === CODES[flag] && x.years.includes(fy));
+  return el('a', { href: i < 0 ? '#problems' : `#problem-${i + 1}` }, 'What we did');
+};
 function figures(s) {
   const readout = el('div', { class: 'readout', 'aria-live': 'polite' });
   const draw = (y) => {
@@ -65,8 +71,8 @@ function figures(s) {
     readout.replaceChildren(el('h3', {}, y.fy), ...(a ? [
       el('p', { class: 'figures' }, el('span', {}, el('b', {}, money(a.revenue)), ' revenue'), el('span', { class: a.profit < 0 ? 'neg' : 'pos' }, el('b', {}, money(a.profit)), a.profit < 0 ? ' loss' : ' profit')),
       el('p', {}, y.change ? `${y.change}. ` : '', 'From ', source(a.id, 'filing'), '.'),
-      ...a.flags.map((f) => el('p', { class: 'flag' }, NOTES[f](a), ' ', el('a', { href: '#problems' }, 'What we did'))),
-    ] : [el('p', {}, 'This data has no accounts for this year, so we left it blank. ', el('a', { href: '#problems' }, 'What we did'))]));
+      ...a.flags.map((f) => el('p', { class: 'flag' }, NOTES[f](a), ' ', whatWeDid(s, f, y.fy))),
+    ] : [el('p', {}, 'This data has no accounts for this year, so we left it blank. ', whatWeDid(s, 'gap', y.fy))]));
   };
   const flagged = s.chart.some((y) => y.accounts?.flags.length);
   return el('div', { class: 'figures-panel' }, el('h2', {}, 'Revenue and profit'),
@@ -99,7 +105,7 @@ function problems(s) {
     el('p', { class: 'hint' }, s.issues.length ? 'And what we did about each one.' : 'Every filing could be read as it is.'),
     GROUPS.map(([kind, title]) => {
       const items = s.issues.filter((i) => i.kind === kind);
-      return items.length > 0 && el('div', { class: `group ${kind}` }, el('h3', {}, title), el('ul', {}, items.map((i) => el('li', {},
+      return items.length > 0 && el('div', { class: `group ${kind}` }, el('h3', {}, title), el('ul', {}, items.map((i) => el('li', { id: `problem-${s.issues.indexOf(i) + 1}` },
         el('h4', {}, i.title), swaps(i.swaps), el('p', {}, i.found), el('p', { class: 'did' }, i.did),
         i.ids.length > 0 && el('p', { class: 'ids' }, i.ids.slice(0, 8).map((id) => [source(id), ' ']), i.ids.length > 8 && `and ${i.ids.length - 8} more`)))));
     }));

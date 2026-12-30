@@ -128,6 +128,8 @@ summary { cursor: pointer; font-weight: 600; color: var(--brand); padding: 10px 
 .group { display: grid; grid-template-columns: 230px 1fr; gap: 12px 32px; padding: 28px 0; border-top: 1px solid var(--line); }
 .group:first-of-type { margin-top: 20px; }
 .group ul { display: grid; gap: 26px; }
+.group li { scroll-margin-top: 96px; }
+.group li:target { background: #f1e6f4; box-shadow: 0 0 0 12px #f1e6f4; border-radius: 2px; }
 h4 { font-size: 1.0625rem; }
 .group p { max-width: 62ch; color: var(--soft); }
 .group .did { color: var(--ink); font-weight: 500; }
