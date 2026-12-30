@@ -2,6 +2,8 @@
 
 Turns a company's raw filings into a story a business owner can read in a minute. Built for FileSure's take-home project. The company and its figures are made up.
 
+**Live page:** https://aryadubey1.github.io/company-story/
+
 ## Run it
 
 ```
